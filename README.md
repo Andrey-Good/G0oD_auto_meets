@@ -22,6 +22,15 @@ If PowerShell says `plugin add` is unknown, update an older npm-installed Codex 
 
 Then start a new session and ask Claude to set up Good Auto Meets (or invoke `/good-auto-meets:good-auto-meets`) with the same prompt as below.
 
+**Google Antigravity** installs the plugin directly from `plugins/good-auto-meets` (includes `plugin.json`, `skills/good-auto-meets/SKILL.md`, and the bundled `lecture-observer` subagent):
+
+```powershell
+git clone https://github.com/Andrey-Good/G0oD_auto_meets.git
+Copy-Item -Recurse -Force ".\G0oD_auto_meets\plugins\good-auto-meets" "$env:USERPROFILE\.gemini\config\plugins\good-auto-meets"
+```
+
+Then start a new Antigravity chat (or pair it as a lecture-recording vassal with [Good Study Curator](https://github.com/Andrey-Good/G0oD_study_curator)) and run the setup prompt below:
+
 > $good-auto-meets Set up my lecture and meeting assistant. Here is my schedule: `<schedule link or file>`. Additional details: `<anything important, optional>`.
 
 The agent should ask for essential preferences, prepare local tools, schedule meeting wakeups, and offer a test of joining, recording, and transcribing a short sample with your permission. You do not need to run recorder commands yourself.

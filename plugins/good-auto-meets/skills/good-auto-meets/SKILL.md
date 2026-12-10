@@ -21,6 +21,14 @@ For each calendar create a **private user skill** at `<private_skills>/local-aut
 
 Put the private skill's **name**, event UID, occurrence time, and stable calendar-card URL in each one-time wakeup. Resolve the current installed plugin path again on waking, since upgrades can relocate it. The host agent environment, not the Python package, must provide actual wakeups and Browser Use. If these are unavailable, report that automatic attendance cannot yet work. In Claude Code, "Browser Use" means a browser tool such as Claude in Chrome, "Computer Use" means desktop control when enabled, and wakeups mean scheduled tasks.
 
+## Antigravity-native mapping
+
+When running inside **Google Antigravity**:
+- **Private calendar skills**: Store private calendar skills under `~/.gemini/config/skills/local-auto-meets-<slug>/SKILL.md`.
+- **Windows interactive desktop (`exebox`) rule**: On Windows, `run_command` runs on an isolated Win32 desktop without DWM where WGC window capture fails. Open meeting rooms on the interactive `Default` desktop via MCP `agent-browser` (`headed: true`, isolated session `"lecture"`), obtain the browser window PID/HWND via MCP `agent-desktop` (`desktop_list_windows`), and launch `<workspace>/.venv/Scripts/auto-meets.exe` directly on `Default` via `desktop_launch` (`no_attach: true`, passing `start`, `--settings=...`, `--pid=...`, `--window=...`, `--title=...`, `--consent`). Use `run_command` / `read_file` for non-DWM commands (`list`, `status --session`, `stop --session`, transcript/frame inspection).
+- **Routine monitoring**: Immediately after verifying capture has started (first frame saved + `audio_seconds` growing), invoke the bundled `lecture-observer` subagent with `Model: "flash"` (avoid `flash_lite`, which skips visual frame inspection).
+- **Study Curator Vassal Mode (optional)**: When paired with [**Good Study Curator**](https://github.com/Andrey-Good/G0oD_study_curator), send a structured `[VASSAL LECTURE REPORT]` (date, subject, title, duration, quality, `report.html`/`transcript.md` paths, and extracted homework/deadlines/links) to the curator conversation after finalizing each lecture.
+
 ## Workflow
 
 Read only the reference needed for the current stage:

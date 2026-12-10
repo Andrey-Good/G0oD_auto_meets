@@ -1,0 +1,17 @@
+{
+  "name": "good-auto-meets",
+  "displayName": "Good Auto Meets",
+  "version": "0.2.3",
+  "description": "Agent-operated local capture, transcription, chat relay, and summaries for scheduled online lectures and meetings.",
+  "author": {
+    "name": "Andrey-Good",
+    "url": "https://github.com/Andrey-Good"
+  },
+  "homepage": "https://github.com/Andrey-Good/G0oD_auto_meets",
+  "repository": "https://github.com/Andrey-Good/G0oD_auto_meets",
+  "suggestedPrompts": [
+    "Set up my lecture and meeting assistant with my calendar and preferences",
+    "Join my next scheduled online lecture, start local recording, and monitor it",
+    "Summarize the latest recorded lecture and build its HTML report with slides"
+  ]
+}
